@@ -64,12 +64,28 @@ class TestHTMLNode(unittest.TestCase):
 
     def test_to_html_with_grandchildren(self):
         grandchild_node = LeafNode("b", "grandchild")
+        grandchild_node2 = LeafNode(None, "grandchild2") 
         child_node = ParentNode("span", [grandchild_node])
+        child_node2 = ParentNode("span2", [grandchild_node2], {"href": "https://www.google.com"})
         parent_node = ParentNode("div", [child_node])
+        parent_node2 = ParentNode("div2", [child_node2])
         self.assertEqual(
             parent_node.to_html(),
             "<div><span><b>grandchild</b></span></div>",
         )
+        self.assertEqual(
+            parent_node2.to_html(),
+            '<div2><span2 href="https://www.google.com">grandchild2</span2></div2>'
+        )
+
+    def test_parentnode(self):
+        child_node = LeafNode("span", "hello")
+        node1 = ParentNode("a", None)
+        node2 = ParentNode(None, [child_node])
+        with self.assertRaises(ValueError):
+            node1.to_html()
+        with self.assertRaises(ValueError):
+            node2.to_html()
 
 
 
